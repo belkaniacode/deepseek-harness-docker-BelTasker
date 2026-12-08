@@ -1,0 +1,19 @@
+# Copy to compose.override.yaml and replace both source paths.
+# Docker Compose automatically loads compose.override.yaml; Git ignores it.
+services:
+  dsh:
+    volumes:
+      - project_workspace:/projects/app
+      - type: bind
+        source: /absolute/path/to/backend
+        target: /projects/app/backend
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /absolute/path/to/frontend
+        target: /projects/app/frontend
+        bind:
+          create_host_path: false
+
+volumes:
+  project_workspace: {}

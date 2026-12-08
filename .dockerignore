@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!docker/
+docker/*
+!docker/entrypoint.sh
+!docker/enable-subscriptions.py
+!docker/launch-harness.mjs

@@ -1,0 +1,42 @@
+# Dependencies and package-manager caches
+node_modules/
+.pnpm-store/
+.npm/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+compose.override.yaml
+compose.override.yml
+docker-compose.override.yaml
+docker-compose.override.yml
+*.local.yaml
+*.local.yml
+*.pem
+*.key
+
+# Agent state, local workspaces, and backups
+.dsh/
+/data/
+/workspace/
+/backups/
+*.log
+*.dump
+*.sql
+
+# Editor, analysis, OS, and Python artifacts
+.code-review-graph/
+.claude/
+.codex/
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
