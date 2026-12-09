@@ -17,6 +17,15 @@ docker-compose.override.yml
 *.local.yml
 *.pem
 *.key
+*.p12
+*.pfx
+auth.json
+credentials.json
+credentials.*.json
+*.tgz
+*.tar
+*.tar.gz
+*.zip
 
 # Agent state, local workspaces, and backups
 .dsh/

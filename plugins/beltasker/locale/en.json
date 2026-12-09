@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Project Kanban",
+    "description": "Open Kanban in a project session to create, edit, or move task cards and see what is complete or blocked. Sessions and forks with the same original project folder share a persistent board. Run sends the task to the agent in the current session using the normal DSH permission mode; creating a card alone does not run the agent."
+  }
+}

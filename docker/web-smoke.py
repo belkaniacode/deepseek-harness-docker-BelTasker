@@ -76,3 +76,16 @@ with opener.open(request, timeout=60) as response:
 assert inspection["ok"], "Plugin manager package inspection API failed"
 assert inspection["value"].get("problem") == "not-a-bundle", "Plugin manager could not fetch npm metadata"
 print("PASS: live web plugin manager fetches npm metadata; non-plugin correctly rejected")
+method = "subscriptions-keys.status"
+request = urllib.request.Request(
+    "http://127.0.0.1:3080/api/" + method,
+    data=json.dumps({"type": "client-request", "rpcId": "coding-keys-smoke", "method": method, "payload": {}}).encode(),
+    headers={"Content-Type": "application/json", "Origin": "http://127.0.0.1:3080"},
+)
+with opener.open(request, timeout=30) as response:
+    keys = json.load(response)["result"]
+assert keys["ok"], "Subscription key bridge unavailable"
+assert set(keys["value"]["providers"]) == {"qwen", "kimi", "glm"}
+for provider in keys["value"]["providers"].values():
+    assert "key" not in provider and "apiKey" not in provider, "Status exposes a credential"
+print("PASS: Qwen, Kimi and GLM key settings available without returning credentials")

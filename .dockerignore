@@ -7,3 +7,10 @@ docker/*
 !docker/entrypoint.sh
 !docker/enable-subscriptions.py
 !docker/launch-harness.mjs
+!docker/build-subscriptions-client.mjs
+!plugins/
+!plugins/**
+plugins/**/node_modules/
+plugins/**/.code-review-graph/
+plugins/**/test/
+plugins/**/*.tgz

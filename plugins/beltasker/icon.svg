@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 96 96" fill="none" color="#438da8">
+  <title>BelTasker</title>
+  <g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="17" y="17" width="62" height="62" rx="12"/>
+    <path d="M33 7v10M48 7v10M63 7v10M33 79v10M48 79v10M63 79v10M7 33h10M7 48h10M7 63h10M79 33h10M79 48h10M79 63h10"/>
+    <path d="M39 48h2c5 0 7-3 7-7s3-7 7-7h2M41 48c5 0 7 3 7 7s3 7 7 7h2" stroke-width="4"/>
+    <circle cx="32" cy="48" r="7" stroke-width="4"/>
+    <circle cx="64" cy="34" r="7" stroke-width="4"/>
+    <circle cx="64" cy="62" r="7" stroke-width="4"/>
+  </g>
+</svg>

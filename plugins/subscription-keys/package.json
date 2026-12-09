@@ -1,0 +1,12 @@
+{
+  "name": "dsh-plugin-subscription-keys",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Coding Plan subscription keys for Qwen, Kimi and GLM in DSH",
+  "engines": { "node": ">=24", "dsh": "0.2.2-rc.5" },
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "core.js", "lifecycle.js", "qwen-auth.js", "cordis.patch.yml"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

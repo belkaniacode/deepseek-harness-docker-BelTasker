@@ -9,6 +9,19 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund \
     && npm install --global pnpm@10.26.2 --no-audit --no-fund \
     && npm cache clean --force
+# Preserve the local Codex replay fix and build the additional provider tabs.
+COPY plugins/subscriptions-upstream /opt/plugins/subscriptions-upstream
+COPY plugins/subscription-keys /opt/subscription-keys
+COPY docker/build-subscriptions-client.mjs /opt/docker/build-subscriptions-client.mjs
+RUN npm install --prefix /opt/subscriptions-build --no-package-lock --no-audit --no-fund esbuild@0.25.12 \
+    && node /opt/docker/build-subscriptions-client.mjs /opt/subscriptions-build/node_modules/.bin/esbuild \
+    && cp -a /opt/plugins/subscriptions-upstream/. /opt/dsh/node_modules/dsh-plugin-subscriptions/ \
+    && chmod -R a+rX /opt/plugins/subscriptions-upstream /opt/dsh/node_modules/dsh-plugin-subscriptions /opt/subscription-keys \
+    && ln -s /opt/dsh/node_modules /opt/subscription-keys/node_modules \
+    && rm -rf /opt/subscriptions-build
+# Vendor BelTasker so a normal clone builds without a sibling checkout.
+COPY plugins/beltasker /opt/beltasker
+RUN chmod -R a+rX /opt/beltasker
 RUN install -d -m 0700 -o 1000 -g 1000 /data /workspace /projects/melodia /projects/melodia/backend /projects/melodia/frontend
 COPY docker/entrypoint.sh /usr/local/bin/dsh-container
 COPY docker/enable-subscriptions.py /usr/local/lib/enable-subscriptions.py

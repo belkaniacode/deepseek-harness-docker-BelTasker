@@ -40,6 +40,7 @@ for target in (
     "example.com:443", "127.0.0.1:443", "169.254.169.254:443", "api.deepseek.com:443",
     "registry.npmmirror.com:443", "auth.openai.com:80", "registry.npmjs.org:80",
     "github.com:80", "github.com:22", "github.com.evil.example:443", "unlisted.github.com:443",
+    "dashscope.aliyuncs.com:443", "api.moonshot.ai:443", "api.kimi.ai:80",
 ):
     with socket.create_connection(("egress", 3128), timeout=5) as conn:
         conn.sendall(f"CONNECT {target} HTTP/1.1\r\nHost: {target}\r\n\r\n".encode("ascii"))
@@ -49,7 +50,9 @@ store = subprocess.check_output(["pnpm", "store", "path"], text=True).strip()
 check(store.startswith("/data/"), "pnpm store uses persistent writable data volume")
 for host in (
     "auth.openai.com", "chatgpt.com", "registry.npmjs.org", "github.com", "api.github.com",
-    "codeload.github.com", "raw.githubusercontent.com",
+    "codeload.github.com", "raw.githubusercontent.com", "coding.dashscope.aliyuncs.com",
+    "coding-intl.dashscope.aliyuncs.com", "api.kimi.ai", "api.kimi.com", "api.z.ai",
+    "auth.qwen.ai", "api.qwen.ai",
 ):
     with socket.create_connection(("egress", 3128), timeout=10) as conn:
         conn.settimeout(30)

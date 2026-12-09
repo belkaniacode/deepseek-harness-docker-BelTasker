@@ -1,0 +1,54 @@
+{
+  "name": "dsh-plugin-beltasker",
+  "version": "1.6.15",
+  "private": true,
+  "type": "module",
+  "description": "BelTasker: persistent project Kanban for DeepSeek Harness sessions, forks and agents.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/belkaniacode/BelTasker.git"
+  },
+  "homepage": "https://github.com/belkaniacode/BelTasker#readme",
+  "bugs": {
+    "url": "https://github.com/belkaniacode/BelTasker/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "board.js",
+    "client.js",
+    "aif-skills.js",
+    "aif-originals.js",
+    "aif-manifest.js",
+    "agent-quota.js",
+    "skill-import.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/usage.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
